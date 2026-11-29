@@ -69,20 +69,20 @@ export const PUBS: { year: string; items: Pub[] }[] = [
         type: "journal",
         title: "FedDETR for Privacy Preserving K Means Based Helmet Detection of Two Wheeler Riders",
         authors: ["Kandarp Gajjar", "Nancy Patel", "Ridham Patel", "Krutika Patel", "Chrisha Dabhi", "Himani Trivedi", "Mahesh Goyani", "Chintan Bhatt"],
-        venue: "Under review at Springer Nature",
+        venue: "In peer review at Springer Nature",
         tldr: "A federated learning pipeline for helmet detection with a Detection Transformer (DETR), trained across clients with differential privacy so raw images never leave each site.",
       },
       {
         type: "journal",
         title: "Limited-Sample Face Recognition through Projection-Efficient Inter-Patch Interaction and Dynamic Patch Reweighting under Real-World Occlusions for Classroom Attendance",
         authors: ["Himani Trivedi", "Hiren Patel", "Ridham Patel", "Krutika Patel", "Nancy Patel", "Dhruvkumar Patel", "Kovil Savaj", "Prince Malani", "Jay Patel"],
-        venue: "Under review at Elsevier, Expert Systems with Applications",
+        venue: "In peer review at Elsevier, Expert Systems with Applications",
       },
       {
         type: "journal",
         title: "Aggregate-Constrained Parcel-Level Yield Estimation from Sparse Single-Polarization X-Band SAR Time Series with Statistical Yield Anchors",
         authors: ["Jenish Sorathiya†", "Yash Sorathiya†", "Mahi Parmar†", "Krutika Patel†", "Nancy Patel†", "Ridham Patel†", "Himani Trivedi"],
-        venue: "Under review at Springer Nature",
+        venue: "In peer review at Springer Nature",
       },
       {
         type: "dataset",
