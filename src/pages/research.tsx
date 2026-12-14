@@ -60,7 +60,7 @@ export default function Research() {
         path="/research"
         ogImage="/og/research.png"
         ogImageAlt={`${site.name}, ${site.role}: research and publications`}
-        modulePreloads={["hover-card.js"]}
+        modulePreloads={["hover-card.js", "details.js"]}
       />
       <Profile mode="academia" />
       <JsonLd data={structuredData} />

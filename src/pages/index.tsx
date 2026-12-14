@@ -28,7 +28,7 @@ const structuredData = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-page text-body px-5 pt-10 pb-12 sm:px-7 sm:py-16">
-      <Seo description={site.description} path="/" ogImage={site.ogImage} ogImageAlt={`${site.name}, ${site.role}`} modulePreloads={["hover-card.js"]} />
+      <Seo description={site.description} path="/" ogImage={site.ogImage} ogImageAlt={`${site.name}, ${site.role}`} modulePreloads={["hover-card.js", "details.js"]} />
       <Profile mode="engineer" />
       <JsonLd data={structuredData} />
       <PageScript src="home.js" />

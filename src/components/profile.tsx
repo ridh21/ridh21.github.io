@@ -30,92 +30,95 @@ export function Profile({ mode }: { mode: Mode }) {
           <ModeToggle mode={mode} />
         </header>
 
-        {/* On phones the intro is one line; the dots reveal the rest without JavaScript. */}
-        <input id="intro-more" type="checkbox" aria-label="More about both" className="peer sr-only sm:hidden" />
-        <p
-          className={`${paragraph} !mb-3 peer-checked:hidden peer-focus-visible:[&>label]:outline-2 peer-focus-visible:[&>label]:outline-offset-2 peer-focus-visible:[&>label]:outline-[#3770ff]/60 sm:hidden`}
-        >
-          Hey! I’m a master’s student at{" "}
-          <a href="https://ldce.ac.in" {...external} className="link">
-            LDCE
-          </a>
-          , and before that at{" "}
-          <a href="https://www.openxcell.com" {...external} className="link">
-            Openxcell
-          </a>
-          <label
-            htmlFor="intro-more"
-            className="relative ml-1.5 inline-flex cursor-pointer items-center gap-[3px] rounded-md bg-heading/[0.07] p-[7px] align-[2px] transition-colors duration-100 ease-out select-none after:absolute after:-inset-3 active:bg-heading/[0.12]"
+        {/* The intro’s links get a design-tool selection frame on hover (public/scripts/details.js). */}
+        <div data-select className="relative">
+          {/* On phones the intro is one line; the dots reveal the rest without JavaScript. */}
+          <input id="intro-more" type="checkbox" aria-label="More about both" className="peer sr-only sm:hidden" />
+          <p
+            className={`${paragraph} !mb-3 peer-checked:hidden peer-focus-visible:[&>label]:outline-2 peer-focus-visible:[&>label]:outline-offset-2 peer-focus-visible:[&>label]:outline-[#3770ff]/60 sm:hidden`}
           >
-            <span className="size-[3px] rounded-full bg-body" />
-            <span className="size-[3px] rounded-full bg-body" />
-            <span className="size-[3px] rounded-full bg-body" />
-          </label>
-        </p>
-        <div className="hidden peer-checked:block peer-checked:animate-[intro-more_420ms_cubic-bezier(0.19,1,0.22,1)] motion-reduce:animate-none sm:block">
-          <p className={paragraph}>
             Hey! I’m a master’s student at{" "}
             <a href="https://ldce.ac.in" {...external} className="link">
               LDCE
             </a>
-            , where I do machine learning research, mostly in computer vision. Lately that means machine unlearning,
-            teaching a trained model to forget, and federated learning, training one model across devices that never
-            share their data.
-          </p>
-          <p className={paragraph}>
-            Before my master’s, I was an Associate Software Engineer – AI at <OpenxcellIcon />
+            , and before that at{" "}
             <a href="https://www.openxcell.com" {...external} className="link">
               Openxcell
             </a>
-            , building custom AI solutions for international clients in Saudi Arabia and Australia. Most of my time went
-            into shipping{" "}
-            <a href="https://aynigma.ai" {...external} className="link">
-              Aynigma
+            <label
+              htmlFor="intro-more"
+              className="relative ml-1.5 inline-flex cursor-pointer items-center gap-[3px] rounded-md bg-heading/[0.07] p-[7px] align-[2px] transition-colors duration-100 ease-out select-none after:absolute after:-inset-3 active:bg-heading/[0.12]"
+            >
+              <span className="size-[3px] rounded-full bg-body" />
+              <span className="size-[3px] rounded-full bg-body" />
+              <span className="size-[3px] rounded-full bg-body" />
+            </label>
+          </p>
+          <div className="hidden peer-checked:block peer-checked:animate-[intro-more_420ms_cubic-bezier(0.19,1,0.22,1)] motion-reduce:animate-none sm:block">
+            <p className={paragraph}>
+              Hey! I’m a master’s student at{" "}
+              <a href="https://ldce.ac.in" {...external} className="link">
+                LDCE
+              </a>
+              , where I do machine learning research, mostly in computer vision. Lately that means machine unlearning,
+              teaching a trained model to forget, and federated learning, training one model across devices that never
+              share their data.
+            </p>
+            <p className={paragraph}>
+              Before my master’s, I was an Associate Software Engineer – AI at <OpenxcellIcon />
+              <a href="https://www.openxcell.com" {...external} className="link">
+                Openxcell
+              </a>
+              , building custom AI solutions for international clients in Saudi Arabia and Australia. Most of my time went
+              into shipping{" "}
+              <a href="https://aynigma.ai" {...external} className="link">
+                Aynigma
+              </a>
+              , a platform for red-teaming and blue-teaming AI systems, where I was the lead developer for its core backend
+              architecture and infrastructure.
+            </p>
+          </div>
+
+          <nav aria-label="Elsewhere" className="mb-[1.4rem] flex gap-2 sm:hidden">
+            <a href={site.twitter.url} {...external} aria-label="Twitter" className={chip}>
+              <XIcon />
             </a>
-            , a platform for red-teaming and blue-teaming AI systems, where I was the lead developer for its core backend
-            architecture and infrastructure.
+            <a href={site.github.url} {...external} aria-label="GitHub" className={chip}>
+              <GitHubIcon />
+            </a>
+            {academia && (
+              <a href={site.scholar} {...external} aria-label="Google Scholar" className={chip}>
+                <ScholarIcon />
+              </a>
+            )}
+            <a href={site.resume} {...external} className={chip} title="Résumé">
+              CV
+            </a>
+          </nav>
+          <p className={`${paragraph} hidden sm:block`}>
+            Say hi on <XIcon inline />
+            <a href={site.twitter.url} {...external} className="link">
+              Twitter
+            </a>
+            , see my code on <GitHubIcon inline />
+            <a href={site.github.url} {...external} className="link">
+              GitHub
+            </a>
+            {academia && (
+              <>
+                , find my papers on <ScholarIcon inline />
+                <a href={site.scholar} {...external} className="link whitespace-nowrap">
+                  Google Scholar
+                </a>
+              </>
+            )}
+            , or read my <DocIcon />
+            <a href={site.resume} target="_blank" className="link">
+              résumé
+            </a>
+            .
           </p>
         </div>
-
-        <nav aria-label="Elsewhere" className="mb-[1.4rem] flex gap-2 sm:hidden">
-          <a href={site.twitter.url} {...external} aria-label="Twitter" className={chip}>
-            <XIcon />
-          </a>
-          <a href={site.github.url} {...external} aria-label="GitHub" className={chip}>
-            <GitHubIcon />
-          </a>
-          {academia && (
-            <a href={site.scholar} {...external} aria-label="Google Scholar" className={chip}>
-              <ScholarIcon />
-            </a>
-          )}
-          <a href={site.resume} {...external} className={chip} title="Résumé">
-            CV
-          </a>
-        </nav>
-        <p className={`${paragraph} hidden sm:block`}>
-          Say hi on <XIcon inline />
-          <a href={site.twitter.url} {...external} className="link">
-            Twitter
-          </a>
-          , see my code on <GitHubIcon inline />
-          <a href={site.github.url} {...external} className="link">
-            GitHub
-          </a>
-          {academia && (
-            <>
-              , find my papers on <ScholarIcon inline />
-              <a href={site.scholar} {...external} className="link whitespace-nowrap">
-                Google Scholar
-              </a>
-            </>
-          )}
-          , or read my <DocIcon />
-          <a href={site.resume} target="_blank" className="link">
-            résumé
-          </a>
-          .
-        </p>
 
         {academia && <PublicationList />}
         <ExperienceList />
