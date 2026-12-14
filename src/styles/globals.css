@@ -23,6 +23,44 @@
   --color-hairline: #d4d4d4;
   --color-code-bg: #f3f3f3;
   --color-code-text: #b1523b; /* #b4533c on the original; darkened a hair to pass 4.5:1 on code-bg */
+  --color-surface: #ffffff; /* cards */
+  --color-raised: #ffffff; /* the thumb of a segmented control */
+  --color-wash: #fafafa; /* panels inside articles */
+  --color-hover: rgb(0 0 0 / 0.035); /* wash behind a hovered row */
+  --color-press: rgb(0 0 0 / 0.06); /* …and a pressed one */
+
+  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.12);
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+  --shadow-logo: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+/*
+ * Dark mode. The inline script in _document sets data-theme on <html> before the first paint,
+ * from the visitor's choice in the footer or else their system setting; without JavaScript the
+ * site stays light. Tokens flip here; `dark:` covers the few one-off colours.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #111111;
+  --color-heading: #ededed;
+  --color-body: #a1a1a1;
+  --color-hairline: #2e2e2e;
+  --color-code-bg: #1e1e1e;
+  --color-code-text: #f0997b;
+  --color-surface: #1d1d1d;
+  --color-raised: #2c2c2c;
+  --color-wash: #171717;
+  --color-hover: rgb(255 255 255 / 0.055);
+  --color-press: rgb(255 255 255 / 0.09);
+
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.5), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  --shadow-thumb: 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-logo: 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 
 @layer base {
@@ -175,20 +213,20 @@
     overflow-x: auto;
   }
   .prose pre .token-comment {
-    color: #6e6e6e;
+    color: var(--tok-comment);
   }
   .prose pre .token-keyword {
-    color: #a8472f;
+    color: var(--tok-keyword);
   }
   .prose pre .token-string,
   .prose pre .token-string-expression {
-    color: #3a7346;
+    color: var(--tok-string);
   }
   .prose pre .token-function {
-    color: #2c5fae;
+    color: var(--tok-function);
   }
   .prose pre .token-constant {
-    color: #7848ab;
+    color: var(--tok-constant);
   }
   .prose pre .token-punctuation {
     color: var(--color-body);
@@ -206,15 +244,10 @@
     outline-style: var(--tw-outline-style);
     outline-offset: calc(1px * -1);
     outline-width: 1px;
-    outline-color: #0000001a;
+    outline-color: var(--fig-outline);
     width: 100%;
     height: auto;
     display: block;
-  }
-  @supports (color: color-mix(in lab, red, red)) {
-    .prose figure img {
-      outline-color: color-mix(in oklab, var(--color-black) 10%, transparent);
-    }
   }
   .mcp-pill {
     --pill-width: 210px;
@@ -471,6 +504,44 @@
     --c-violet-soft: #ece7fb;
     --c-rose: #c84459;
     --c-rose-soft: #fbe4e8;
+    --c-blue-text: #2f5cbd;
+    --c-green-text: #23734a;
+    --c-amber-text: #8f560c;
+    --c-violet-text: #6449bd;
+    --c-rose-text: #b23a4e;
+    --fig-outline: rgb(0 0 0 / 0.1);
+    --c-on-color: #fff;
+    --tok-comment: #6e6e6e;
+    --tok-keyword: #a8472f;
+    --tok-string: #3a7346;
+    --tok-function: #2c5fae;
+    --tok-constant: #7848ab;
+  }
+  [data-theme="dark"] .prose {
+    --fig-faint: #5c5c5c;
+    --fig-bg: #1a1a1a;
+    --c-blue: #6f98ee;
+    --c-blue-soft: #1b2740;
+    --c-green: #4fb67c;
+    --c-green-soft: #16301f;
+    --c-amber: #d99a3d;
+    --c-amber-soft: #36270f;
+    --c-violet: #9d85ee;
+    --c-violet-soft: #251f3d;
+    --c-rose: #e5687d;
+    --c-rose-soft: #3a1c22;
+    --c-blue-text: #8fb0f3;
+    --c-green-text: #7fcf9f;
+    --c-amber-text: #e7b468;
+    --c-violet-text: #b6a3f3;
+    --c-rose-text: #f08fa0;
+    --fig-outline: rgb(255 255 255 / 0.1);
+    --c-on-color: #111111;
+    --tok-comment: #8a8a8a;
+    --tok-keyword: #f0997b;
+    --tok-string: #8fcf9c;
+    --tok-function: #8fb0f3;
+    --tok-constant: #c3a6ee;
   }
   .prose ol.article-tips {
     counter-reset: tip;
@@ -583,24 +654,24 @@
   .fig .t-blue-line { stroke: var(--c-blue); }
   .fig .t-blue-fill { fill: var(--c-blue); }
   .fig .t-blue-soft { fill: var(--c-blue-soft); stroke: var(--c-blue); stroke-width: 1px; }
-  .fig .t-blue-text { fill: #2f5cbd; }
+  .fig .t-blue-text { fill: var(--c-blue-text); }
   .fig .t-green-line { stroke: var(--c-green); }
   .fig .t-green-fill { fill: var(--c-green); }
   .fig .t-green-soft { fill: var(--c-green-soft); stroke: var(--c-green); stroke-width: 1px; }
-  .fig .t-green-text { fill: #23734a; }
+  .fig .t-green-text { fill: var(--c-green-text); }
   .fig .t-amber-line { stroke: var(--c-amber); }
   .fig .t-amber-fill { fill: var(--c-amber); }
   .fig .t-amber-soft { fill: var(--c-amber-soft); stroke: var(--c-amber); stroke-width: 1px; }
-  .fig .t-amber-text { fill: #8f560c; }
+  .fig .t-amber-text { fill: var(--c-amber-text); }
   .fig .t-violet-line { stroke: var(--c-violet); }
   .fig .t-violet-fill { fill: var(--c-violet); }
   .fig .t-violet-soft { fill: var(--c-violet-soft); stroke: var(--c-violet); stroke-width: 1px; }
-  .fig .t-violet-text { fill: #6449bd; }
+  .fig .t-violet-text { fill: var(--c-violet-text); }
   .fig .t-rose-line { stroke: var(--c-rose); }
   .fig .t-rose-fill { fill: var(--c-rose); }
   .fig .t-rose-soft { fill: var(--c-rose-soft); stroke: var(--c-rose); stroke-width: 1px; }
-  .fig .t-rose-text { fill: #b23a4e; }
-  .fig .t-on-color { fill: #fff; font-size: 12.5px; font-weight: 500; }
+  .fig .t-rose-text { fill: var(--c-rose-text); }
+  .fig .t-on-color { fill: var(--c-on-color); font-size: 12.5px; font-weight: 500; }
   .fig .bg-sky { fill: var(--c-blue-soft); }
   .fig .nz-0 { fill: var(--fig-text); }
   .fig .nz-1 { fill: var(--fig-muted); }
@@ -609,7 +680,7 @@
   .fig .nz-4 { fill: var(--c-violet); }
   .fig .cat-fur { fill: var(--c-amber); }
   .fig .cat-ear { fill: var(--c-rose-soft); }
-  .fig .cat-eye { fill: #1f1f1f; }
+  .fig .cat-eye { fill: #1f1f1f; } /* the cat keeps its own colours */
   .fig .cat-nose { fill: var(--c-rose); }
   .fig .cat-whisker line { stroke: #1f1f1f; opacity: 0.7; }
 }
@@ -698,4 +769,20 @@
 ::view-transition-new(mode-label-academia) {
   animation-duration: 340ms;
   animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Footer theme switch: the thumb slides under the checked option. */
+.theme-thumb {
+  transition: translate 260ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+.theme-switch:has([value="light"]:checked) .theme-thumb {
+  translate: 24px 0;
+}
+.theme-switch:has([value="dark"]:checked) .theme-thumb {
+  translate: 48px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-thumb {
+    transition: none;
+  }
 }

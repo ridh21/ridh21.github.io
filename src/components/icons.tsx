@@ -85,7 +85,7 @@ export function EmbsMark() {
 /** The Openxcell mark on its own, for the round logo in the Experience list. */
 export function OpenxcellMark() {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-[18px] text-heading">
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-[18px]">
       <path fill="currentColor" d="M29.857 24a16 16 0 0 1-22.71 5.327L16 16zM2.145 8a16 16 0 0 1 22.71-5.327L16.001 16z" />
       <path
         fill="currentColor"

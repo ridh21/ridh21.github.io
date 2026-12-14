@@ -11,7 +11,7 @@ export function PostList({ heading, base, posts }: { heading: string; base: stri
           <li key={post.slug}>
             <a
               href={`${base}/${post.slug}`}
-              className="flex items-baseline justify-between gap-6 rounded-lg px-3 py-[0.3rem] text-[15px] sm:text-base leading-[1.55] transition-colors duration-100 ease-out hover:bg-black/[0.035] active:bg-black/[0.06]"
+              className="flex items-baseline justify-between gap-6 rounded-lg px-3 py-[0.3rem] text-[15px] sm:text-base leading-[1.55] transition-colors duration-100 ease-out hover:bg-hover active:bg-press"
               data-cover-image={post.cover}
               data-description={post.description}
             >

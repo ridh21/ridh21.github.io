@@ -13,7 +13,7 @@ export function ExperienceList({ heading = "Experience" }: { heading?: string })
       <div className="-mx-3">
         {experience.map((role, i) => (
           <details key={role.company} open={i === 0} className="experience group/xp">
-            <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-1.5 transition-colors duration-100 ease-out select-none hover:bg-black/[0.035] active:bg-black/[0.06] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#3770ff]/60 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-1.5 transition-colors duration-100 ease-out select-none hover:bg-hover active:bg-press focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#3770ff]/60 [&::-webkit-details-marker]:hidden">
               <Logo role={role} />
               <span className="min-w-0 flex-1 leading-[1.35]">
                 <span className="block text-[14px] sm:text-[15px] text-pretty text-heading">{role.role}</span>
@@ -61,7 +61,7 @@ function Duration({ role }: { role: Role }) {
 
 function Logo({ role }: { role: Role }) {
   return (
-    <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full sm:size-8 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.06)]">
+    <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full sm:size-8 bg-white text-[#202020] shadow-logo">
       {role.logo === "openxcell" ? (
         <OpenxcellMark />
       ) : role.logo === "embs" ? (

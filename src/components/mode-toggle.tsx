@@ -12,7 +12,7 @@ const modes: { mode: Mode; label: string; href: string }[] = [
  */
 export function ModeToggle({ mode }: { mode: Mode }) {
   return (
-    <nav aria-label="Mode" className="flex shrink-0 rounded-full bg-black/[0.05] p-[3px] text-[12px] leading-none sm:text-[13px] font-medium">
+    <nav aria-label="Mode" className="flex shrink-0 rounded-full bg-heading/[0.05] p-[3px] text-[12px] leading-none sm:text-[13px] font-medium">
       {modes.map((m) => {
         const active = m.mode === mode;
         return (
@@ -27,7 +27,7 @@ export function ModeToggle({ mode }: { mode: Mode }) {
             {active && (
               <span
                 aria-hidden="true"
-                className="mode-thumb absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.08),0_0_0_0.5px_rgb(0_0_0/0.06)]"
+                className="mode-thumb absolute inset-0 rounded-full bg-raised shadow-thumb"
               />
             )}
             <span className={`relative mode-label-${m.mode}`}>{m.label}</span>

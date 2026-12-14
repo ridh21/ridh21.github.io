@@ -51,7 +51,7 @@ function PublicationItem({ pub, tag }: { pub: Publication; tag: string }) {
   const id = tag.toLowerCase();
   return (
     <li className="pub grid grid-cols-[2.25rem_1fr] gap-x-2 border-t border-hairline/60 py-3 first:border-t-0">
-      <span className="mt-[2px] grid h-5 w-8 place-items-center rounded-[5px] bg-black/[0.05] font-mono text-[11px] leading-none font-medium text-heading">
+      <span className="mt-[2px] grid h-5 w-8 place-items-center rounded-[5px] bg-heading/[0.05] font-mono text-[11px] leading-none font-medium text-heading">
         <span className="sr-only">{pubTypes[pub.type].label} </span>
         {tag}
       </span>
@@ -80,7 +80,7 @@ function PublicationItem({ pub, tag }: { pub: Publication; tag: string }) {
           {pub.note && (
             <span
               className={`rounded-full px-2 py-[3px] text-xs leading-none not-italic ${
-                pub.done ? "bg-[#ddf2e5] text-[#1f6b42]" : "bg-black/[0.05] text-heading"
+                pub.done ? "bg-[#ddf2e5] text-[#1f6b42] dark:bg-[#16301f] dark:text-[#7fcf9f]" : "bg-heading/[0.05] text-heading"
               }`}
             >
               {pub.note}
@@ -113,7 +113,7 @@ function PublicationItem({ pub, tag }: { pub: Publication; tag: string }) {
           </p>
         )}
         {pub.tldr && (
-          <p id={`${id}-tldr`} className="pub-panel pub-tldr-panel mt-2 rounded-lg bg-black/[0.03] px-3 py-2 text-[13px] sm:text-sm leading-[1.55] text-pretty text-body">
+          <p id={`${id}-tldr`} className="pub-panel pub-tldr-panel mt-2 rounded-lg bg-heading/[0.03] px-3 py-2 text-[13px] sm:text-sm leading-[1.55] text-pretty text-body">
             {pub.tldr}
           </p>
         )}

@@ -8,7 +8,8 @@ import type { Project, ProjectWindow } from "@/content/projects";
  * 800px-wide reference art; the card crops it to 800×420), so it scales with the card.
  */
 
-const accent = "text-code-text";
+/* The art keeps the light accent in dark mode too: it sits on its own white window. */
+const accent = "text-[#b1523b]";
 
 type CardProps = {
   project: Project;
@@ -26,11 +27,14 @@ export function ProjectCard({ project, eager = false, heading: Heading = "h3" }:
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="group block rounded-[14px] outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#3770ff]/60"
     >
-      <article className="h-full overflow-hidden rounded-[14px] bg-white p-1.5 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_1px_2px_-1px_rgb(0_0_0/0.06),0_2px_4px_0_rgb(0_0_0/0.04),0_12px_32px_-8px_rgb(0_0_0/0.12)] transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none">
-        {/* A picture of the project: hidden from assistive tech, the title and description say it. */}
+      <article className="h-full overflow-hidden rounded-[14px] bg-surface p-1.5 shadow-card transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none">
+        {/*
+         * A picture of the project: hidden from assistive tech, the title and description say it.
+         * In dark mode the bright art is toned down to sit on the page, and comes back to full colour on hover.
+         */}
         <div
           aria-hidden="true"
-          className="@container relative aspect-[800/420] overflow-hidden rounded-[8px] outline-1 -outline-offset-1 outline-black/10 select-none"
+          className="@container relative aspect-[800/420] overflow-hidden rounded-[8px] outline-1 -outline-offset-1 outline-black/10 transition-[filter] duration-200 ease-out select-none motion-reduce:transition-none dark:brightness-[0.82] dark:saturate-[0.85] dark:group-hover:brightness-100 dark:group-hover:saturate-100 dark:group-focus-visible:brightness-100 dark:group-focus-visible:saturate-100"
         >
           <img
             src={`/images/projects/bg/${project.background}.png`}
@@ -125,7 +129,7 @@ function WindowBody({ window: w }: { window: Exclude<ProjectWindow, { variant: "
                 </span>
                 <span className="flex h-[2.8cqw] items-center">
                   <span
-                    className={`h-full rounded-[0.6cqw] ${on ? "bg-code-text" : "bg-[#d7d7d7]"}`}
+                    className={`h-full rounded-[0.6cqw] ${on ? "bg-[#b1523b]" : "bg-[#d7d7d7]"}`}
                     style={{ width: `max(0.6cqw, ${Math.round(row.bar * 100)}%)` }}
                   />
                 </span>
@@ -142,7 +146,7 @@ function WindowBody({ window: w }: { window: Exclude<ProjectWindow, { variant: "
             <li key={i} className="flex items-center gap-[2.4cqw] border-b-[4px] border-black/[0.06] py-[2.8cqw] last:border-0">
               <span
                 className={`grid size-[3.6cqw] shrink-0 place-items-center rounded-full ${
-                  item.done ? "bg-code-text" : "border-[0.3cqw] border-dashed border-[#c4c4c4]"
+                  item.done ? "bg-[#b1523b]" : "border-[0.3cqw] border-dashed border-[#c4c4c4]"
                 }`}
               >
                 {item.done && <span className="mb-[0.4cqw] h-[1.8cqw] w-[1cqw] rotate-45 border-r-[0.45cqw] border-b-[0.45cqw] border-white" />}
@@ -169,7 +173,7 @@ function WindowBody({ window: w }: { window: Exclude<ProjectWindow, { variant: "
           </div>
           {sticker && (
             <span
-              className={`${pill} absolute top-[20.5cqw] -right-[6.5cqw] left-[6.5cqw] h-[10cqw] -rotate-[5deg] bg-code-text text-white shadow-[0_1cqw_2cqw_rgb(0_0_0/0.15)]`}
+              className={`${pill} absolute top-[20.5cqw] -right-[6.5cqw] left-[6.5cqw] h-[10cqw] -rotate-[5deg] bg-[#b1523b] text-white shadow-[0_1cqw_2cqw_rgb(0_0_0/0.15)]`}
             >
               {sticker}
             </span>

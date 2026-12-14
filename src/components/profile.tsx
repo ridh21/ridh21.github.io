@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 const paragraph = "text-[15px] sm:text-base leading-[1.55] mb-[1.4rem]";
 const chip =
-  "relative grid h-7 min-w-9 place-items-center rounded-md bg-black/[0.05] px-2 text-[11px] leading-none font-medium tracking-[0.04em] text-heading/70 transition-colors duration-100 ease-out after:absolute after:-inset-x-1 after:-inset-y-2 active:bg-black/[0.1]";
+  "relative grid h-7 min-w-9 place-items-center rounded-md bg-heading/[0.05] px-2 text-[11px] leading-none font-medium tracking-[0.04em] text-heading/70 transition-colors duration-100 ease-out after:absolute after:-inset-x-1 after:-inset-y-2 active:bg-heading/[0.1]";
 
 /**
  * The home page body, shared by both modes. Academia (/research) is the same page with
@@ -45,7 +45,7 @@ export function Profile({ mode }: { mode: Mode }) {
           </a>
           <label
             htmlFor="intro-more"
-            className="relative ml-1.5 inline-flex cursor-pointer items-center gap-[3px] rounded-md bg-black/[0.07] p-[7px] align-[2px] transition-colors duration-100 ease-out select-none after:absolute after:-inset-3 active:bg-black/[0.12]"
+            className="relative ml-1.5 inline-flex cursor-pointer items-center gap-[3px] rounded-md bg-heading/[0.07] p-[7px] align-[2px] transition-colors duration-100 ease-out select-none after:absolute after:-inset-3 active:bg-heading/[0.12]"
           >
             <span className="size-[3px] rounded-full bg-body" />
             <span className="size-[3px] rounded-full bg-body" />
@@ -129,7 +129,7 @@ export function Profile({ mode }: { mode: Mode }) {
           </div>
           <a
             href="/projects"
-            className="-mx-3 mt-3 flex items-baseline justify-between gap-6 rounded-lg px-3 py-[0.3rem] text-[15px] sm:text-base leading-[1.55] transition-colors duration-100 ease-out hover:bg-black/[0.035] active:bg-black/[0.06]"
+            className="-mx-3 mt-3 flex items-baseline justify-between gap-6 rounded-lg px-3 py-[0.3rem] text-[15px] sm:text-base leading-[1.55] transition-colors duration-100 ease-out hover:bg-hover active:bg-press"
           >
             <span className="text-heading">All projects I’ve built and shipped</span>
             <span className="shrink-0 text-body" aria-hidden="true">

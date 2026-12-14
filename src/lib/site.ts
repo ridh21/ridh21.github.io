@@ -30,6 +30,8 @@ export const site = {
   scholar: "https://scholar.google.com/citations?user=jjLiEoYAAAAJ",
   ogImage: "/og/home.png",
   themeColor: "#fcfcfc",
+  /** Page colour in dark mode (--color-page in globals.css). */
+  themeColorDark: "#111111",
   locale: "en_US",
 } as const;
 
