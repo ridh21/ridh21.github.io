@@ -518,30 +518,24 @@
     --tok-constant: #7848ab;
   }
   [data-theme="dark"] .prose {
-    --fig-faint: #5c5c5c;
-    --fig-bg: #1a1a1a;
-    --c-blue: #6f98ee;
-    --c-blue-soft: #1b2740;
-    --c-green: #4fb67c;
-    --c-green-soft: #16301f;
-    --c-amber: #d99a3d;
-    --c-amber-soft: #36270f;
-    --c-violet: #9d85ee;
-    --c-violet-soft: #251f3d;
-    --c-rose: #e5687d;
-    --c-rose-soft: #3a1c22;
-    --c-blue-text: #8fb0f3;
-    --c-green-text: #7fcf9f;
-    --c-amber-text: #e7b468;
-    --c-violet-text: #b6a3f3;
-    --c-rose-text: #f08fa0;
     --fig-outline: rgb(255 255 255 / 0.1);
-    --c-on-color: #111111;
     --tok-comment: #8a8a8a;
     --tok-keyword: #f0997b;
     --tok-string: #8fcf9c;
     --tok-function: #8fb0f3;
     --tok-constant: #c3a6ee;
+  }
+  /* Diagrams stay light in dark mode: each panel brings back the light tokens, so the art, its labels and its caption read as drawn. */
+  [data-theme="dark"] .prose .fig {
+    color-scheme: light;
+    --color-heading: #202020;
+    --color-body: #646464;
+    --color-code-bg: #f3f3f3;
+    --color-wash: #fafafa;
+    --fig-text: #202020;
+    --fig-muted: #646464;
+    --fig-code-bg: #f3f3f3;
+    color: var(--color-body);
   }
   .prose ol.article-tips {
     counter-reset: tip;
