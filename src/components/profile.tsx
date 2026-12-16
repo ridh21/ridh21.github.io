@@ -78,6 +78,10 @@ export function Profile({ mode }: { mode: Mode }) {
               , a platform for red-teaming and blue-teaming AI systems, where I was the lead developer for its core backend
               architecture and infrastructure.
             </p>
+            <p className={paragraph}>
+              I’m currently exploring how interpretability can make frontier LLMs more secure and experimenting
+              with reinforcement learning for simulated robots.
+            </p>
           </div>
 
           <nav aria-label="Elsewhere" className="mb-[1.4rem] flex gap-2 sm:hidden">
