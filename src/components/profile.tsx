@@ -79,8 +79,9 @@ export function Profile({ mode }: { mode: Mode }) {
               architecture and infrastructure.
             </p>
             <p className={paragraph}>
-              I’m currently exploring how interpretability can make frontier LLMs more secure and experimenting
-              with reinforcement learning for simulated robots.
+              Lately, I’ve been exploring AI security, particularly the interpretability of frontier language models.
+              I’m also experimenting with robot learning in simulation and exploring how security techniques developed
+              for LLMs can extend to vision-language-action (VLA) models in robotics.
             </p>
           </div>
 
