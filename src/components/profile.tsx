@@ -60,9 +60,10 @@ export function Profile({ mode }: { mode: Mode }) {
               <a href="https://ldce.ac.in" {...external} className="link">
                 LDCE
               </a>
-              , where I do machine learning research, mostly in computer vision. Lately that means machine unlearning,
-              teaching a trained model to forget, and federated learning, training one model across devices that never
-              share their data.
+              , where I do machine learning research, mostly in computer vision. My work primarily revolves around{" "}
+              <a href="/writing/federated-learning" className="link">federated learning</a>,{" "}
+              <a href="/writing/machine-unlearning" className="link">machine unlearning</a> and their practical
+              applications in computer vision.
             </p>
             <p className={paragraph}>
               Before my master’s, I was an Associate Software Engineer – AI at <OpenxcellIcon />
