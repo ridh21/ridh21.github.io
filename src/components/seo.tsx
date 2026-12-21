@@ -23,6 +23,7 @@ export function Seo({ title, description, path, ogImage, ogImageAlt, type = "web
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
       <link rel="canonical" href={url} />
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={site.name} />
@@ -31,6 +32,7 @@ export function Seo({ title, description, path, ogImage, ogImageAlt, type = "web
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={ogImageAlt} />

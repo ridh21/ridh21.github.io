@@ -10,7 +10,7 @@ import { identityNodes } from "@/lib/structured-data";
 export const config = { unstable_runtimeJS: false } as {};
 
 const description =
-  "Ridham Patel’s machine learning research: publications on federated learning, machine unlearning, face recognition and embodied AI safety, with datasets, a patent and research projects.";
+  "Explore Ridham Patel’s papers, datasets and benchmarks on federated learning, machine unlearning, computer vision and robot safety.";
 
 const home = absoluteUrl("/");
 const url = absoluteUrl("/research");
@@ -25,26 +25,28 @@ const structuredData = {
       name: `Research and publications | ${site.name}`,
       description,
       mainEntity: { "@id": `${home}#person` },
+      mentions: { "@id": `${url}#publications` },
       isPartOf: { "@id": `${home}#website` },
     },
     {
       "@type": "ItemList",
+      "@id": `${url}#publications`,
       name: `Publications by ${site.name}`,
       itemListElement: publications
-        .flatMap((g) => g.items.map((p) => ({ ...p, year: g.year })))
+        .flatMap((g) => g.items)
         .map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
           item: {
             "@type": pubTypes[p.type].schema,
             name: p.title,
-            datePublished: p.year,
+            ...(!p.done && p.note ? { creativeWorkStatus: p.note } : {}),
             author: p.authors.map((a) => {
               const name = a.replace(/†$/, "");
               return name === site.name ? { "@id": `${home}#person` } : { "@type": "Person", name };
             }),
             ...(p.links?.[0] ? { url: p.links[0].href } : {}),
-            ...(p.tldr ? { abstract: p.tldr } : {}),
+            ...(p.tldr ? { description: p.tldr } : {}),
           },
         })),
     },

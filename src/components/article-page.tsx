@@ -14,7 +14,7 @@ export function ArticlePage({ post, html }: ArticleProps) {
   return (
     <>
       <Seo
-        title={post.title}
+        title={`${post.kicker} — ${post.title}`}
         description={post.description}
         path={path}
         ogImage={post.ogImage}
@@ -34,6 +34,7 @@ export function ArticlePage({ post, html }: ArticleProps) {
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: post.title,
+          articleSection: post.kicker,
           description: post.description,
           datePublished: post.date,
           inLanguage: "en",

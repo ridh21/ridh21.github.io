@@ -12,11 +12,11 @@ pnpm start      # serve the build
 pnpm export     # static site in out/, for GitHub Pages or any file host
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` (for example `https://ridham.dev`) in production so canonical URLs, Open Graph tags, the sitemap and structured data point at the real domain. On Vercel it falls back to the production domain automatically.
+The canonical domain is `https://ridhampatel.com` in `src/lib/site.ts`. The HTML, structured data, social previews, robots.txt and sitemap all use this setting. Only set `NEXT_PUBLIC_SITE_URL` to override it for a different domain.
 
 ### GitHub Pages
 
-`NEXT_PUBLIC_SITE_URL=https://ridh21.github.io pnpm export` writes the whole site to `out/` (with a `.nojekyll`, so Pages serves `_next/`). Publish that folder, for example with the `actions/upload-pages-artifact` and `actions/deploy-pages` actions. Pages serves `/research` from `research.html` and uses `404.html` for missing pages. It can't set the security and cache headers in `next.config.ts`, which only apply to `next start` and Vercel; Lighthouse scores are the same either way.
+`pnpm export` writes the site to `out/` with a `.nojekyll` file so Pages serves `_next/`. Pushes to `main` publish that folder through `.github/workflows/deploy-pages.yml`. Pages serves `/research` from `research.html` and uses `404.html` for missing pages. The custom domain is configured in the repository’s Pages settings.
 
 ## Where things live
 

@@ -9,19 +9,14 @@ import { absoluteUrl, site } from "../src/lib/site.ts";
 
 const out = (name: string, body: string) => writeFileSync(new URL(`../public/${name}`, import.meta.url), body);
 
-out("robots.txt", `User-Agent: *\nAllow: /\n\nHost: ${site.url}\nSitemap: ${site.url}/sitemap.xml\n`);
+out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`);
 
-const latest = writing.map((p) => p.date).sort().at(-1);
-const urls = [
-  { loc: absoluteUrl("/"), lastmod: latest, priority: "1.0" },
-  { loc: absoluteUrl("/research"), lastmod: latest, priority: "0.9" },
-  { loc: absoluteUrl("/projects"), lastmod: latest, priority: "0.8" },
-  ...writing.map((p) => ({ loc: absoluteUrl(`/writing/${p.slug}`), lastmod: p.date, priority: "0.7" })),
-];
+// Publication dates don't track edits. Omit lastmod until we track actual page updates.
+const paths = ["/", "/research", "/projects", ...writing.map((p) => `/writing/${p.slug}`)];
 out(
   "sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
+    .map((path) => `  <url><loc>${absoluteUrl(path).replaceAll("&", "&amp;")}</loc></url>`)
     .join("\n")}\n</urlset>\n`,
 );
 

@@ -14,10 +14,7 @@ export const identityNodes = [
     jobTitle: site.jobTitle,
     description: site.description,
     affiliation: { "@type": "EducationalOrganization", ...site.affiliation },
-    alumniOf: [
-      { "@type": "EducationalOrganization", ...site.affiliation },
-      ...site.alumniOf.map((o) => ({ "@type": "Organization", ...o })),
-    ],
+    alumniOf: site.alumniOf.map((org) => ({ "@type": "Organization", ...org })),
     knowsAbout: site.knowsAbout,
     sameAs,
   },

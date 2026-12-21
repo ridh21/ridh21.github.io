@@ -36,11 +36,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Static export into out/ (with .nojekyll); canonical URLs, sitemap and OG tags use this origin.
+      # Use the canonical domain from src/lib/site.ts for the entire export.
       - name: Build static site
         run: pnpm export
-        env:
-          NEXT_PUBLIC_SITE_URL: https://ridh21.github.io
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4

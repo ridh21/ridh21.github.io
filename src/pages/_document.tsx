@@ -30,7 +30,6 @@ export default function Document() {
         <meta name="theme-color" content={site.themeColor} />
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
         <meta name="author" content={site.name} />
-        <meta name="robots" content="index, follow, max-image-preview:large" />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
