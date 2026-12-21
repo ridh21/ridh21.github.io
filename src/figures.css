@@ -1,0 +1,121 @@
+.prose {
+  --fig-text: #182b2b;
+  --fig-muted: #485d5c;
+  --fig-faint: #a3a3a3;
+  --fig-bg: #fff;
+  --fig-code-bg: #eef5f4;
+  --c-blue: #3466d0;
+  --c-blue-soft: #e4ecfb;
+  --c-green: #2c8f57;
+  --c-green-soft: #ddf2e5;
+  --c-amber: #b9741a;
+  --c-amber-soft: #fbefd8;
+  --c-violet: #7255cf;
+  --c-violet-soft: #ece7fb;
+  --c-rose: #c84459;
+  --c-rose-soft: #fbe4e8;
+  --c-blue-text: #2f5cbd;
+  --c-green-text: #23734a;
+  --c-amber-text: #8f560c;
+  --c-violet-text: #6449bd;
+  --c-rose-text: #b23a4e;
+  --fig-outline: rgb(0 0 0 / 0.1);
+  --c-on-color: #fff;
+}
+.prose .math-block {
+  margin: 0 0 1.4rem;
+  padding: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+.prose math {
+  font-size: 1.08em;
+}
+.prose .math-block math {
+  display: block math;
+}
+.prose .math-inline {
+  white-space: nowrap;
+}
+
+.fig > svg,
+.fig > .fig-art > svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.fig-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+.fig-pair svg {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .fig-pair {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.fig svg text {
+  font-family: inherit;
+}
+.fig .fig-title { fill: var(--fig-text); font-size: 15px; font-weight: 500; }
+.fig .fig-title-sm { fill: var(--fig-text); font-size: 13px; font-weight: 500; }
+.fig .fig-sub { fill: var(--fig-muted); font-size: 12.5px; }
+.fig .fig-label { fill: var(--fig-text); font-size: 13.5px; }
+.fig .fig-note { fill: var(--fig-muted); font-size: 12.5px; }
+.fig .fig-tick { fill: var(--fig-muted); font-size: 12px; }
+.fig .fig-badge { fill: var(--fig-bg); font-size: 11px; font-weight: 500; }
+.fig .fig-box { fill: var(--fig-bg); stroke: var(--fig-faint); stroke-width: 1px; }
+.fig .fig-soft { fill: var(--fig-code-bg); stroke: var(--fig-faint); stroke-width: 1px; }
+.fig .fig-outline { fill: none; stroke: var(--fig-faint); stroke-width: 1px; }
+.fig .fig-ink { fill: var(--fig-text); }
+.fig .fig-wire line { stroke: var(--fig-faint); stroke-width: 1.2px; }
+.fig .fig-wire-inv line { stroke: var(--fig-bg); stroke-width: 1.2px; opacity: 0.6; }
+.fig .fig-dot { fill: var(--fig-text); }
+.fig .fig-dot-inv { fill: var(--fig-bg); }
+.fig .fig-line { fill: none; stroke: var(--fig-muted); stroke-width: 1.4px; }
+.fig .fig-line-dash { stroke-dasharray: 5 4; }
+.fig .fig-head { fill: var(--fig-muted); }
+.fig .fig-axis { stroke: var(--fig-faint); stroke-width: 1px; }
+.fig .fig-legend text { fill: var(--fig-muted); font-size: 12px; }
+
+.fig .t-blue-line { stroke: var(--c-blue); }
+.fig .t-blue-fill { fill: var(--c-blue); }
+.fig .t-blue-soft { fill: var(--c-blue-soft); stroke: var(--c-blue); stroke-width: 1px; }
+.fig .t-blue-text { fill: var(--c-blue-text); }
+.fig .t-green-line { stroke: var(--c-green); }
+.fig .t-green-fill { fill: var(--c-green); }
+.fig .t-green-soft { fill: var(--c-green-soft); stroke: var(--c-green); stroke-width: 1px; }
+.fig .t-green-text { fill: var(--c-green-text); }
+.fig .t-amber-line { stroke: var(--c-amber); }
+.fig .t-amber-fill { fill: var(--c-amber); }
+.fig .t-amber-soft { fill: var(--c-amber-soft); stroke: var(--c-amber); stroke-width: 1px; }
+.fig .t-amber-text { fill: var(--c-amber-text); }
+.fig .t-violet-line { stroke: var(--c-violet); }
+.fig .t-violet-fill { fill: var(--c-violet); }
+.fig .t-violet-soft { fill: var(--c-violet-soft); stroke: var(--c-violet); stroke-width: 1px; }
+.fig .t-violet-text { fill: var(--c-violet-text); }
+.fig .t-rose-line { stroke: var(--c-rose); }
+.fig .t-rose-fill { fill: var(--c-rose); }
+.fig .t-rose-soft { fill: var(--c-rose-soft); stroke: var(--c-rose); stroke-width: 1px; }
+.fig .t-rose-text { fill: var(--c-rose-text); }
+.fig .t-on-color { fill: var(--c-on-color); font-size: 12.5px; font-weight: 500; }
+.fig .bg-sky { fill: var(--c-blue-soft); }
+.fig .nz-0 { fill: var(--fig-text); }
+.fig .nz-1 { fill: var(--fig-muted); }
+.fig .nz-2 { fill: var(--fig-faint); }
+.fig .nz-3 { fill: var(--fig-bg); }
+.fig .nz-4 { fill: var(--c-violet); }
+.fig .cat-fur { fill: var(--c-amber); }
+.fig .cat-ear { fill: var(--c-rose-soft); }
+.fig .cat-eye { fill: #1f1f1f; } /* the cat keeps its own colours */
+.fig .cat-nose { fill: var(--c-rose); }
+.fig .cat-whisker line { stroke: #1f1f1f; opacity: 0.7; }

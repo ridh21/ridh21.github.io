@@ -36,9 +36,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Use the canonical domain from src/lib/site.ts for the entire export.
       - name: Build static site
-        run: pnpm export
+        run: pnpm build
+
+      - name: Check metadata, social cards and sitemap
+        run: pnpm check:seo
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4

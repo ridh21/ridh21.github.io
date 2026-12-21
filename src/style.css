@@ -1,0 +1,113 @@
+@reference "./globals.css";
+
+@layer base {
+  html { @apply scroll-pt-20; }
+  body { @apply text-[15px] leading-[1.72] antialiased; }
+  h1, h2, h3, h4, strong { @apply font-semibold; }
+  h1, h2 { @apply leading-tight tracking-tight; }
+  h1 { @apply text-3xl font-bold; }
+  h2 { @apply text-[1.375rem] font-bold; }
+  p, li { text-wrap: pretty; }
+  button, [role=combobox] { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-ring; }
+  main a:not([data-slot]) { @apply text-primary underline-offset-4 hover:underline; }
+  main :is(p, .news, .role) a:not([data-slot]) {
+    @apply underline decoration-primary/55 underline-offset-3 hover:decoration-primary;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@layer components {
+  .page-width { @apply mx-auto w-full max-w-[1000px] px-5 sm:px-8; }
+  main.page-width { @apply pt-8 pb-20 md:pt-11; }
+  .masthead { @apply sticky top-0 z-10 border-b bg-background; }
+  .nav-row { @apply flex h-14 items-center justify-between min-[840px]:h-15; }
+  .brand { @apply text-lg font-bold tracking-tight; }
+  .masthead [data-slot=navigation-menu-link][aria-current]::after {
+    content: ""; @apply absolute inset-x-0 bottom-0 h-0.5 bg-primary;
+  }
+  :is(#home, #page-top, .portfolio > section)[tabindex="-1"]:focus { outline: none; }
+  .portfolio > section[tabindex="-1"]:focus-visible h2:first-of-type { @apply text-primary; }
+  .profile {
+    @apply grid grid-cols-[min(31%,8rem)_minmax(0,1fr)] items-center gap-x-4 gap-y-4
+      sm:grid-cols-[clamp(11rem,22vw,14rem)_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-2 lg:gap-x-12;
+  }
+  .identity h1 { @apply text-[1.65rem] font-semibold tracking-[-0.035em] sm:text-4xl; }
+  .identity p { @apply mt-2 text-[13px] leading-relaxed sm:text-[15px]; }
+  .profile-links {
+    @apply col-span-full flex items-center justify-between gap-1 sm:col-span-1 sm:col-start-2
+      sm:justify-start sm:gap-3 md:gap-4 lg:gap-5;
+  }
+  .profile-links a:not([data-slot]) {
+    @apply inline-flex min-h-12 min-w-11 flex-col items-center justify-center gap-1 whitespace-nowrap
+      text-xs font-medium text-foreground hover:text-primary sm:min-h-9 sm:min-w-0 sm:flex-row sm:gap-1.5 sm:text-sm;
+  }
+  .profile-links svg { @apply size-4.5 text-primary sm:size-4; }
+  .areas { @apply col-span-full border-t pt-3 sm:col-span-1 sm:col-start-2; }
+  .areas h2 { @apply mb-1 text-[15px] font-semibold tracking-normal; }
+  .areas ul { @apply grid grid-cols-2 gap-x-2 text-sm max-[360px]:text-[13px] max-[360px]:leading-5 sm:gap-x-8; }
+  .areas li { @apply flex items-start gap-2 max-[360px]:gap-1; }
+  .areas li::before { content: ""; @apply mt-3 size-1 shrink-0 rounded-full bg-muted-foreground/60; }
+  .areas a { @apply py-1; }
+  .bio { @apply mt-6 sm:mt-8; }
+  .bio p + p { @apply mt-2; }
+  .portfolio { @apply flex flex-col gap-9 md:gap-10; }
+  .portfolio > section > h2 { @apply mb-3; }
+  .portfolio > section > p + p { @apply mt-2.5; }
+  .news { @apply flex flex-col gap-2; }
+  .news li { @apply grid grid-cols-[4.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4; }
+  .news time, .role-heading > span { @apply text-[13px] leading-[1.62rem] text-muted-foreground tabular-nums sm:text-sm; }
+  .section-heading, .role-heading { @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-3; }
+  .citation { @apply text-sm leading-relaxed; }
+  .citation:target h3 { @apply text-primary; }
+  #experience .role + .role { @apply mt-6; }
+  .role-heading { @apply gap-y-0; }
+  .role ul { @apply mt-1.5 list-disc pl-5 text-sm leading-relaxed marker:text-muted-foreground; }
+  .role li + li { @apply mt-1; }
+  .archive { @apply max-w-4xl; }
+  .archive h1 { @apply mt-5; }
+  /* The article stays centered independently of the left outline. */
+  .reading {
+    @apply mx-auto max-w-[42rem] px-5 pt-6 pb-28 sm:px-8 sm:pt-10 xl:max-w-none xl:pt-16;
+    @media (min-width: 80rem) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 38rem minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+  .article-toc {
+    @apply sticky top-16 hidden max-h-[calc(100dvh-6rem)] w-full max-w-56 self-start overflow-y-auto text-sm xl:block;
+    justify-self: end;
+  }
+  .article-toc h2 { @apply mt-7 mb-2 text-sm font-semibold tracking-normal; }
+  .article-toc a:not([data-slot]) {
+    @apply block py-1 leading-[1.45] text-muted-foreground hover:text-foreground aria-[current=location]:font-semibold aria-[current=location]:text-primary;
+  }
+  .story { @apply min-w-0 xl:col-start-2; }
+  .byline { @apply mb-6 sm:mb-8; }
+  .byline h1 { @apply mt-1.5 mb-3 text-[1.75rem] leading-[1.2] font-bold tracking-[-0.035em] text-balance sm:text-[2rem]; }
+  .article-meta { @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-relaxed text-muted-foreground; }
+  .article-meta a:not([data-slot]) { @apply font-medium text-foreground; }
+  .article-meta time, .article-meta span { @apply inline-flex items-center gap-3 whitespace-nowrap; }
+  .article-meta time::before, .article-meta span::before {
+    content: "";
+    @apply size-[3px] rounded-full bg-muted-foreground/60;
+  }
+  @media (max-width: 359px) {
+    .article-meta a { @apply w-full; }
+    .article-meta time::before { display: none; }
+  }
+  .prose { @apply text-base leading-[1.7] wrap-anywhere; }
+  .prose > p + p, .related p + p { @apply mt-4; }
+  .prose h2 { @apply mt-10 mb-3 text-xl leading-snug text-pretty; }
+  .prose a { @apply underline; }
+  .prose ol { @apply my-4 list-decimal pl-6 marker:font-semibold marker:text-primary; }
+  .prose li + li { @apply mt-2; }
+  .prose .references { @apply text-sm leading-relaxed; }
+  .illustration { @apply my-7; }
+  .fig { @apply rounded-lg border bg-muted/60 px-2 py-4 sm:p-5; }
+  .caption { @apply mt-2 block text-sm text-muted-foreground; }
+  .related h2 { @apply mb-4; }
+}

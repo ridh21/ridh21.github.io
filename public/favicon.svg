@@ -1,20 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .face { fill: #ececec; }
-    .ink { stroke: #202020; }
-    .dot { fill: #202020; }
-    @media (prefers-color-scheme: dark) {
-      .face { fill: #2c2c2c; }
-      .ink { stroke: #ececec; }
-      .dot { fill: #ececec; }
-    }
-  </style>
-  <circle class="face" cx="50" cy="50" r="50" />
-  <!-- "r!" in rounded strokes: the r's stem and shoulder, then the bang. -->
-  <g class="ink" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M35 69V41" />
-    <path d="M35 51c0-7 5.5-11 13-11h3" />
-    <path d="M65 29v26" />
+  <rect width="100" height="100" rx="22" fill="#94304b"/>
+  <g fill="none" stroke="white" stroke-width="9" stroke-linecap="round">
+    <path d="M35 69V41M35 51c0-7 5.5-11 13-11h3M65 29v26"/>
   </g>
-  <circle class="dot" cx="65" cy="69" r="5.5" />
+  <circle fill="white" cx="65" cy="69" r="5.5"/>
 </svg>
