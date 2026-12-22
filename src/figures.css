@@ -22,6 +22,30 @@
   --fig-outline: rgb(0 0 0 / 0.1);
   --c-on-color: #fff;
 }
+.dark .prose {
+  --fig-text: var(--foreground);
+  --fig-muted: var(--muted-foreground);
+  --fig-faint: #787983;
+  --fig-bg: var(--background);
+  --fig-code-bg: var(--secondary);
+  --fig-outline: rgb(255 255 255 / 18%);
+  --c-blue: #91baff;
+  --c-blue-soft: #233859;
+  --c-green: #77d6aa;
+  --c-green-soft: #193d33;
+  --c-amber: #efbd75;
+  --c-amber-soft: #47351e;
+  --c-violet: #bda8ff;
+  --c-violet-soft: #382e54;
+  --c-rose: #ffa0b0;
+  --c-rose-soft: #492633;
+  --c-blue-text: #b5d2ff;
+  --c-green-text: #9fe9c5;
+  --c-amber-text: #fbd395;
+  --c-violet-text: #d5c6ff;
+  --c-rose-text: #ffc1cc;
+  --c-on-color: var(--background);
+}
 .prose .math-block {
   margin: 0 0 1.4rem;
   padding: 0.25rem 0;

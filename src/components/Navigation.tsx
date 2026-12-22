@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { profile } from "@/content/profile";
@@ -57,9 +58,12 @@ export default function Navigation({ page = "home" }: { page?: "home" | "writing
           </NavigationMenuList>
         </NavigationMenu>
         <div className={home ? "flex w-full flex-row-reverse items-center justify-between min-[840px]:w-auto" : "flex items-center gap-3"}>
-          <Button variant="link" asChild className="px-0 has-data-[icon=inline-end]:pr-0">
-            <a href={profile.links.CV} target="_blank" rel="noopener noreferrer" aria-label="CV (PDF, opens in new tab)"><span className="hidden sm:inline">Curriculum vitae</span><span className="sm:hidden">CV</span><ArrowUpRight data-icon="inline-end" /></a>
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button variant="link" asChild className="px-0 has-data-[icon=inline-end]:pr-0">
+              <a href={profile.links.CV} target="_blank" rel="noopener noreferrer" aria-label="CV (PDF, opens in new tab)"><span className="hidden sm:inline">Curriculum vitae</span><span className="sm:hidden">CV</span><ArrowUpRight data-icon="inline-end" /></a>
+            </Button>
+            <ThemeToggle />
+          </div>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size={home ? "lg" : "icon-lg"} aria-label="Open navigation" className={home ? "-ml-2 min-[840px]:hidden" : "-mr-2 lg:hidden"}>

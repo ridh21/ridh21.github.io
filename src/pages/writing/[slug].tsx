@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Seo from "@/components/Seo";
+import ThemeToggle from "@/components/ThemeToggle";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -29,11 +30,14 @@ export const getStaticProps: GetStaticProps<Article, { slug: string }> = async (
   return { props: { html, post, outline } };
 };
 
-function WritingLink() {
+function WritingTools() {
   return (
-    <Button asChild variant="link" className="px-0 has-data-[icon=inline-start]:pl-0">
-      <a href="/#writing"><ArrowLeft data-icon="inline-start" />All writing</a>
-    </Button>
+    <div className="flex items-center justify-between gap-2">
+      <Button asChild variant="link" className="px-0 has-data-[icon=inline-start]:pl-0">
+        <a href="/#writing"><ArrowLeft data-icon="inline-start" />All writing</a>
+      </Button>
+      <ThemeToggle />
+    </div>
   );
 }
 
@@ -57,7 +61,7 @@ function Outline({ outline }: Pick<Article, "outline">) {
 
   return (
     <aside className="article-toc" aria-label="On this page">
-      <WritingLink />
+      <WritingTools />
       <h2>On this page</h2>
       <ol>
         {outline.map(({ id, label }) => (
@@ -77,7 +81,7 @@ export default function BlogPost({ post, html, outline }: Article) {
       <main id="page-top" tabIndex={-1} className="reading">
         <Outline outline={outline} />
         <div className="story">
-          <div className="mb-6 xl:hidden"><WritingLink /></div>
+          <div className="mb-6 xl:hidden"><WritingTools /></div>
           <header className="byline">
             <p className="text-sm font-semibold text-primary">{post.kicker}</p>
             <h1>{post.title}</h1>
