@@ -8,7 +8,7 @@ export const profile = {
     "Google Scholar": "https://scholar.google.com/citations?user=jjLiEoYAAAAJ",
     GitHub: "https://github.com/ridh21",
     LinkedIn: "https://www.linkedin.com/in/ridhampatel2k4/",
-    CV: "/Ridham_Patel_CV.pdf",
+    CV: "/Ridham_Patel_CV.pdf?v=3300384",
   },
 };
 
