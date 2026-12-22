@@ -77,9 +77,15 @@ function Research() {
     <section id="research" tabIndex={-1}>
       <h2>Research</h2>
       <p>
-        My research lies at the intersection of computer vision, federated learning and machine unlearning.
-        For <a href="#feddetr">FedDETR</a>, we trained a helmet detector across multiple sites without sharing traffic images between them.
-        In <a href="#fedrevoke">FedRevoke</a>, I studied how a shared number plate recognition model can unlearn malicious updates from one participating district.
+        My research so far has focused on computer vision, federated learning and machine unlearning.
+        My research journey began during my undergraduate studies at <a href={lab.url} target="_blank" rel="noopener noreferrer">MMPSRPC</a>, under the guidance of <a className="whitespace-nowrap" href={lab.mentorUrl} target="_blank" rel="noopener noreferrer">{lab.mentor} Ma’am</a>.
+      </p>
+      <p>
+        What started with annotating datasets gradually evolved into formulating research questions, exploring the literature, designing experiments and writing research papers.
+        Over three years, I had the opportunity to experience different stages of the research process and work on problems across multiple domains.
+      </p>
+      <p>
+        Our work has resulted in a <a href="https://ieeexplore.ieee.org/document/11822735/" target="_blank" rel="noopener noreferrer">conference paper</a> published in IEEE CICON 2026, several journal papers currently under review, the <a href="#edgevision">EdgeVision dataset</a> with over 180,000 downloads and an <a href="#ecosmart">Indian patent application</a> in its final stage of review.
       </p>
       <p>
         I also enjoy exploring how language models behave in different settings. With <a href="/projects/kavastra/">Kavastra</a>, I compared how language model applications responded to the same prompts with and without safeguards. In <a href="#say-do-watched">Say-Do-Watched</a>, I tested whether language models controlled a simulated robot arm differently when told they were being evaluated.
