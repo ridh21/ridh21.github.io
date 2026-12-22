@@ -15,7 +15,7 @@ export function ProjectResources({ project }: { project: Project }) {
       {links.map(({ url, label, Icon }) => (
         <Button key={url} asChild variant="ghost" size="icon">
           <a href={url} target="_blank" rel="noopener noreferrer" title={label} aria-label={label + " for " + project.name}>
-            <Icon aria-hidden className="size-[18px]" />
+            <Icon aria-hidden className="size-4.5" />
           </a>
         </Button>
       ))}

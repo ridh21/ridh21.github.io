@@ -76,7 +76,7 @@ function BibTeX({ item }: { item: Entry }) {
         </div>
       </div>
       <span role="status" className={status === "Copied" ? "sr-only" : ""}>{status}</span>
-      <pre className="mt-3 whitespace-pre-wrap wrap-anywhere text-[13px] leading-relaxed" ref={code}>{value}</pre>
+      <pre className="mt-3 whitespace-pre-wrap wrap-anywhere text-[0.8125rem] leading-relaxed" ref={code}>{value}</pre>
     </div>
   );
 }
@@ -86,10 +86,10 @@ function Citation({ item }: { item: Entry }) {
   const venue = item.venue ?? (item.type === "journal" ? "Journal paper" : undefined);
   return (
     <article id={item.id} aria-labelledby={item.id + "-title"} className="citation">
-      <div className="grid items-start gap-4 sm:grid-cols-[23%_1fr] sm:gap-6 lg:gap-7">
-        <picture className="block aspect-[2/1] w-full [content-visibility:auto] sm:mt-1 sm:aspect-[3/2]">
+      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-[23%_1fr] sm:gap-6 lg:gap-7">
+        <picture className="block aspect-[2/1] w-full min-w-0 [content-visibility:auto] sm:mt-1 sm:aspect-[3/2]">
           <source type="image/avif" srcSet={`/media/${item.id}-320.avif 320w, /media/${item.id}-648.avif 648w`}
-            sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1000px) 22vw, 216px" />
+            sizes="(min-width: 75rem) 237px, (max-width: 639px) calc(100vw - 40px), (max-width: 1000px) 22vw, 216px" />
           <img className="size-full rounded-lg object-cover" src={"/illustrations/" + item.id + ".webp"}
             decoding="async" fetchPriority="low"
             alt={item.id === "ecosmart" ? "Waste sorting cabinet with three collection boxes" : ""}

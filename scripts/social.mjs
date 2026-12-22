@@ -20,9 +20,9 @@ const pages = [
   ...writing.map(p => ({ path: "/writing/" + p.slug + "/", title: p.title, art: p.slug, section: p.kicker, text: p.description })),
 ];
 
-const fonts = await Promise.all([400, 600].map(async weight => ({
-  name: "Open Sans", weight, style: "normal",
-  data: await readFile(`node_modules/@fontsource/open-sans/files/open-sans-latin-${weight}-normal.woff`),
+const fonts = await Promise.all([400, 700].map(async weight => ({
+  name: "Lato", weight, style: "normal",
+  data: await readFile(`node_modules/@fontsource/lato/files/lato-latin-${weight}-normal.woff`),
 })));
 const portrait = await sharp("public" + profile.photo).resize(360, 360).jpeg({ quality: 94 }).toBuffer();
 const burgundy = "#94304b";
@@ -38,7 +38,7 @@ const collections = {
   "Applications and Extensions": "applications",
 };
 
-// Use the original profile photograph with Open Sans and a vector motif.
+// Use the original profile photograph with Lato and a vector motif.
 async function homeCard() {
   const source = await sharp("public" + profile.photo).resize(760, 760).jpeg({ quality: 96 }).toBuffer();
   const curves = Array.from({ length: 24 }, (_, i) =>
@@ -48,13 +48,13 @@ async function homeCard() {
       stroke: burgundy, strokeWidth: 1.3, fill: "none",
     }));
   const tree = block({ width: 1200, height: 630, backgroundColor: "#fff",
-    color: ink, fontFamily: "Open Sans", alignItems: "center", padding: "0 80px 54px", gap: 68 },
+    color: ink, fontFamily: "Lato", alignItems: "center", padding: "0 80px 54px", gap: 68 },
     h("svg", { width: 1200, height: 630, viewBox: "0 0 1200 630",
       style: { position: "absolute", top: 0, left: 0, opacity: 0.24 } }, ...curves),
     photo(source, 372, 22),
     block({ flexDirection: "column", alignItems: "flex-start", gap: 18 },
       block({ width: 74, height: 5, backgroundColor: burgundy, marginBottom: 6 }),
-      block({ fontSize: 96, fontWeight: 600, lineHeight: 1.1, letterSpacing: -4 }, profile.name),
+      block({ fontSize: 96, fontWeight: 700, lineHeight: 1.1, letterSpacing: -4 }, profile.name),
       block({ fontSize: 40, lineHeight: 1.25, color: burgundy, letterSpacing: -1 }, "Machine Learning Researcher")));
   return new ImageResponse(tree, { width: 1200, height: 630, fonts });
 }
@@ -69,17 +69,17 @@ async function renderCard({ path, title, section, text, art }) {
   });
   const line = block({ width: 42, height: 4, backgroundColor: burgundy });
   const category = block({ alignItems: "center", color: burgundy, gap: 14,
-    fontSize: 22, letterSpacing: 0.3, fontWeight: 600 }, line, section);
+    fontSize: 22, letterSpacing: 0.3, fontWeight: 700 }, line, section);
   const credit = block({ alignItems: "center", gap: 17 }, photo(portrait, 65, 33),
     block({ flexDirection: "column", gap: 2 },
-      block({ fontSize: 25, fontWeight: 600 }, profile.name),
+      block({ fontSize: 25, fontWeight: 700 }, profile.name),
       block({ fontSize: 19, color: burgundy }, new URL(origin).host)));
   const body = [category, block({ flexDirection: "column", gap: 22, width: "100%" },
         block({ fontSize: article ? 57 : title.length > 15 ? 49 : 56,
-          fontWeight: 600, lineHeight: 1.1, letterSpacing: -1.8 }, title),
+          fontWeight: 700, lineHeight: 1.1, letterSpacing: -1.8 }, title),
         block({ fontSize: 24, lineHeight: 1.38, color: "#4e4c50" }, text)), credit];
   const tree = block({ width: "100%", height: "100%", backgroundColor: "#fffefa",
-    color: ink, fontFamily: "Open Sans" },
+    color: ink, fontFamily: "Lato" },
     block({ width: 570, height: 630, flexDirection: "column", justifyContent: "space-between",
       padding: "62px 38px 58px 54px" }, ...body),
     photo(artwork, 630));

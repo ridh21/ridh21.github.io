@@ -2,7 +2,10 @@
 
 @layer base {
   html { @apply scroll-pt-20; }
-  body { @apply text-[15px] leading-[1.72] antialiased; }
+  @media (min-width: 75rem) {
+    html { font-size: 110%; }
+  }
+  body { @apply text-[0.9375rem] leading-[1.72] antialiased; }
   h1, h2, h3, h4, strong { @apply font-semibold; }
   h1, h2 { @apply leading-tight tracking-tight; }
   h1 { @apply text-3xl font-bold; }
@@ -20,7 +23,7 @@
 }
 
 @layer components {
-  .page-width { @apply mx-auto w-full max-w-[1000px] px-5 sm:px-8; }
+  .page-width { @apply mx-auto w-full max-w-[62.5rem] px-5 sm:px-8; }
   main.page-width { @apply pt-8 pb-20 md:pt-11; }
   .masthead { @apply sticky top-0 z-10 border-b bg-background; }
   .nav-row { @apply flex h-14 items-center justify-between min-[840px]:h-15; }
@@ -35,7 +38,7 @@
       sm:grid-cols-[clamp(11rem,22vw,14rem)_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-2 lg:gap-x-12;
   }
   .identity h1 { @apply text-[1.65rem] font-semibold tracking-[-0.035em] sm:text-4xl; }
-  .identity p { @apply mt-2 text-[13px] leading-relaxed sm:text-[15px]; }
+  .identity p { @apply mt-2 text-[13px] leading-relaxed sm:text-[0.9375rem]; }
   .profile-links {
     @apply col-span-full flex items-center justify-between gap-1 sm:col-span-1 sm:col-start-2
       sm:justify-start sm:gap-3 md:gap-4 lg:gap-5;
@@ -46,7 +49,7 @@
   }
   .profile-links svg { @apply size-4.5 text-primary sm:size-4; }
   .areas { @apply col-span-full border-t pt-3 sm:col-span-1 sm:col-start-2; }
-  .areas h2 { @apply mb-1 text-[15px] font-semibold tracking-normal; }
+  .areas h2 { @apply mb-1 text-[0.9375rem] font-semibold tracking-normal; }
   .areas ul { @apply grid grid-cols-2 gap-x-2 text-sm max-[360px]:text-[13px] max-[360px]:leading-5 sm:gap-x-8; }
   .areas li { @apply flex items-start gap-2 max-[360px]:gap-1; }
   .areas li::before { content: ""; @apply mt-3 size-1 shrink-0 rounded-full bg-muted-foreground/60; }

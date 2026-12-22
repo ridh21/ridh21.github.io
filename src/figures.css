@@ -43,7 +43,7 @@
 .fig > .fig-art > svg {
   display: block;
   width: 100%;
-  max-width: 520px;
+  max-width: 32.5rem;
   height: auto;
   margin-inline: auto;
   overflow: visible;

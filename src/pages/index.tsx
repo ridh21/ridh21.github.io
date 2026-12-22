@@ -39,7 +39,7 @@ function Profile() {
         <Avatar className="aspect-square h-auto w-full rounded-xl after:rounded-xl sm:row-span-3">
           <img src="/media/ridham-patel-512.webp"
             srcSet="/media/ridham-patel-256.webp 256w, /media/ridham-patel-512.webp 512w"
-            sizes="(max-width: 639px) 128px, (max-width: 800px) 176px, (max-width: 1024px) 22vw, 224px"
+            sizes="(min-width: 75rem) 246px, (max-width: 639px) 128px, (max-width: 800px) 176px, (max-width: 1024px) 22vw, 224px"
             width="512" height="512" fetchPriority="high" alt={profile.name} className="size-full rounded-xl object-cover" />
         </Avatar>
         <div className="identity">
