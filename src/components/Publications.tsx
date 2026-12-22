@@ -194,7 +194,7 @@ function PublicationFilters({ filters, apply }: { filters: Filters; apply: (next
           <PopoverContent align="end" collisionPadding={16} sideOffset={8} aria-labelledby="filter-title"
             className="max-h-[var(--radix-popover-content-available-height)] w-84 max-w-[calc(100vw-2rem)] gap-4 overflow-y-auto p-4">
             <PopoverHeader className="flex-row items-center justify-between">
-              <PopoverTitle id="filter-title">Filter publications</PopoverTitle>
+              <PopoverTitle id="filter-title">Filter Publications</PopoverTitle>
               <Button variant="ghost" size="icon-sm" aria-label="Close filters" onClick={() => setOpen(false)}><X /></Button>
             </PopoverHeader>
             <Filter label="Research area" placeholder="All topics" options={topics} value={draft.topic}

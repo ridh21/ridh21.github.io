@@ -60,7 +60,7 @@ export default function Navigation({ page = "home" }: { page?: "home" | "writing
         <div className={home ? "flex w-full flex-row-reverse items-center justify-between min-[840px]:w-auto" : "flex items-center gap-3"}>
           <div className="flex items-center gap-3">
             <Button variant="link" asChild className="px-0 has-data-[icon=inline-end]:pr-0">
-              <a href={profile.links.CV} target="_blank" rel="noopener noreferrer" aria-label="CV (PDF, opens in new tab)"><span className="hidden sm:inline">Curriculum vitae</span><span className="sm:hidden">CV</span><ArrowUpRight data-icon="inline-end" /></a>
+              <a href={profile.links.CV} target="_blank" rel="noopener noreferrer" aria-label="CV (PDF, opens in new tab)"><span className="hidden sm:inline">Curriculum Vitae</span><span className="sm:hidden">CV</span><ArrowUpRight data-icon="inline-end" /></a>
             </Button>
             <ThemeToggle />
           </div>

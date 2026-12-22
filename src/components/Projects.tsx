@@ -47,10 +47,10 @@ export function ProjectList({ entries }: { entries: Project[] }) {
 export default function Projects() {
   return (
     <section id="projects" tabIndex={-1}>
-      <h2>Selected projects</h2>
+      <h2>Selected Projects</h2>
       <ProjectList entries={projects.filter(project => project.selected)} />
       <Button asChild variant="link" className="mt-4 px-0 sm:ml-24">
-        <a href="/projects/">See all projects <ArrowRight data-icon="inline-end" /></a>
+        <a href="/projects/">See All Projects <ArrowRight data-icon="inline-end" /></a>
       </Button>
     </section>
   );

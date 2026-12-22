@@ -71,7 +71,7 @@ export const writing = [
   {
     title: "Training on Data You Can’t See",
     slug: "federated-learning",
-    kicker: "Federated learning",
+    kicker: "Federated Learning",
     date: "Nov 2026",
     isoDate: "2026-11-06",
     readingTime: "8 min read",
@@ -80,7 +80,7 @@ export const writing = [
   {
     title: "Teaching a Model to Forget",
     slug: "machine-unlearning",
-    kicker: "Machine unlearning",
+    kicker: "Machine Unlearning",
     date: "Sep 2026",
     isoDate: "2026-09-16",
     readingTime: "9 min read",
@@ -89,7 +89,7 @@ export const writing = [
   {
     title: "From Noise to Pictures",
     slug: "diffusion-models",
-    kicker: "Diffusion models",
+    kicker: "Diffusion Models",
     date: "Sep 2026",
     isoDate: "2026-09-16",
     readingTime: "9 min read",

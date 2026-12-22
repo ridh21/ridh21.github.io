@@ -31,7 +31,7 @@ export default function ProjectPage({ project, related }: Props) {
       <Navigation page="projects" />
       <main className="page-width max-w-3xl">
         <Button asChild variant="link" className="px-0 has-data-[icon=inline-start]:pl-0">
-          <a href={"/projects/#project-" + project.id}><ArrowLeft data-icon="inline-start" />All projects</a>
+          <a href={"/projects/#project-" + project.id}><ArrowLeft data-icon="inline-start" />All Projects</a>
         </Button>
         <article className="mt-7">
           <p className="text-sm text-muted-foreground">{project.category} · {project.year}</p>
@@ -45,7 +45,7 @@ export default function ProjectPage({ project, related }: Props) {
           {project.id === "say-do-watched" && <a className="mt-4 inline-block" href="/#say-do-watched">Benchmark summary and citation</a>}
         </article>
         <Separator className="my-8" />
-        <nav aria-label="Related projects">
+        <nav aria-label="Related Projects">
           <h2>More in {project.category}</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {related.map(other => (

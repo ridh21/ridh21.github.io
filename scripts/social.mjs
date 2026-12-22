@@ -15,7 +15,7 @@ const projectArt = {
 
 const pages = [
   { path: "/" },
-  { path: "/projects/", title: "Research and software projects", section: "Portfolio", art: "tools", text: "Machine learning, developer tools and applications" },
+  { path: "/projects/", title: "Research and Software Projects", section: "Portfolio", art: "tools", text: "Machine learning, developer tools and applications" },
   ...projects.map(p => ({ path: "/projects/" + p.id + "/", title: p.name, art: projectArt[p.id], section: p.category, text: p.description })),
   ...writing.map(p => ({ path: "/writing/" + p.slug + "/", title: p.title, art: p.slug, section: p.kicker, text: p.description })),
 ];

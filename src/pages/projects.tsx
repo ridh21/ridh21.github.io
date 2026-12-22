@@ -24,7 +24,7 @@ export default function Projects() {
         <Button asChild variant="link" className="px-0 has-data-[icon=inline-start]:pl-0">
           <a href="/#projects"><ArrowLeft data-icon="inline-start" />Back to portfolio</a>
         </Button>
-        <h1>All projects</h1>
+        <h1>All Projects</h1>
         <nav aria-label="Project categories" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {categories.map(category => <a key={category.id} href={"#" + category.id}>{category.name} ({category.entries.length})</a>)}
         </nav>

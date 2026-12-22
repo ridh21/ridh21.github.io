@@ -53,7 +53,7 @@ function Profile() {
         </div>
         <ProfileLinks />
         <div className="areas">
-          <h2>Research interests</h2>
+          <h2>Research Interests</h2>
           <ul>
             {researchAreas.map(({ id, name }) => <li key={id}><a href={"#" + id}>{name}</a></li>)}
           </ul>
@@ -141,7 +141,7 @@ export default function Home() {
           <Research />
           <Publications />
           <section id="experience" tabIndex={-1}>
-            <h2>Research and industry experience</h2>
+            <h2>Research and Industry Experience</h2>
             <div className="role" id="group">
               <div className="role-heading">
                 <div><strong>{lab.role}</strong>, <a href={lab.url} target="_blank" rel="noopener noreferrer">{lab.name}</a>, Kadi Sarva Vishwavidyalaya</div>

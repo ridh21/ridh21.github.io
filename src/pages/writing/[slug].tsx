@@ -34,7 +34,7 @@ function WritingTools() {
   return (
     <div className="flex items-center justify-between gap-2">
       <Button asChild variant="link" className="px-0 has-data-[icon=inline-start]:pl-0">
-        <a href="/#writing"><ArrowLeft data-icon="inline-start" />All writing</a>
+        <a href="/#writing"><ArrowLeft data-icon="inline-start" />All Writing</a>
       </Button>
       <ThemeToggle />
     </div>
@@ -60,9 +60,9 @@ function Outline({ outline }: Pick<Article, "outline">) {
   }, [outline]);
 
   return (
-    <aside className="article-toc" aria-label="On this page">
+    <aside className="article-toc" aria-label="On This Page">
       <WritingTools />
-      <h2>On this page</h2>
+      <h2>On This Page</h2>
       <ol>
         {outline.map(({ id, label }) => (
           <li key={id}><a href={"#" + id} aria-current={active === id ? "location" : undefined}>{label}</a></li>
@@ -94,7 +94,7 @@ export default function BlogPost({ post, html, outline }: Article) {
           <Collapsible className="mb-6 border-y xl:hidden">
             <CollapsibleTrigger asChild>
               <Button variant="ghost" className="group h-11 w-full justify-between px-0 has-data-[icon=inline-end]:pr-0">
-                On this page <ChevronDown data-icon="inline-end" className="group-aria-expanded:rotate-180" />
+                On This Page <ChevronDown data-icon="inline-end" className="group-aria-expanded:rotate-180" />
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -107,7 +107,7 @@ export default function BlogPost({ post, html, outline }: Article) {
           <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
           <Separator className="my-8" />
           <section className="related">
-            <h2>More writing</h2>
+            <h2>More Writing</h2>
             {writing.filter(other => other.slug !== post.slug).map(other => (
               <p key={other.slug}><a href={"/writing/" + other.slug + "/"}>{other.title}</a> · {other.kicker}</p>
             ))}
